@@ -3,7 +3,7 @@
 A clean, printable one-page resume built with **Astro**, **Tailwind CSS v4** and **Bun**, deployed to GitHub
 Pages.
 
-**Live demo:** [f7cms.github.io/resume](https://f7cms.github.io/resume/)
+**Live demo:** [f7cms.github.io/cv](https://f7cms.github.io/cv/)
 
 ## Features
 
