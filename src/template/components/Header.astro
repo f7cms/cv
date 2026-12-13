@@ -1,0 +1,24 @@
+---
+import type { ResumeData } from '../schemas/resume';
+import { withBase } from '../../lib/withBase';
+
+type Props = { profile: ResumeData['profile'] };
+const { profile } = Astro.props;
+---
+<div class="flex flex-col items-center text-center gap-6">
+  {profile.avatar && (
+    <div class="h-32 w-32 rounded-full overflow-hidden border-4 border-white shadow-md print:shadow-none print:border-none">
+      <img alt={profile.name} class="h-full w-full object-cover" src={withBase(profile.avatar)} />
+    </div>
+  )}
+  <div class="flex flex-col gap-1 items-center">
+    {profile.name && <h1 class="text-4xl font-extrabold text-[#111418] tracking-tight">{profile.name}</h1>}
+    {profile.title && <p class="text-primary font-semibold text-lg">{profile.title}</p>}
+    {profile.location && (
+      <p class="text-slate-500 text-sm mt-1 flex items-center justify-center gap-1">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+        {profile.location}
+      </p>
+    )}
+  </div>
+</div>

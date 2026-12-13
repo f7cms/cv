@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #137fec;
+  --color-background-light: #f6f7f8;
+  
+  --font-display: "Manrope", sans-serif;
+}
+
+/* "About Me" is Markdown from data.json, rendered to plain HTML. */
+.about p + p {
+  margin-top: 0.75rem;
+}
+.about strong {
+  color: #111418;
+  font-weight: 700;
+}
+.about a {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+.about ul {
+  list-style: disc;
+  margin-left: 1rem;
+}
+
+@layer utilities {
+    .print-shadow-none {
+        box-shadow: none !important;
+    }
+    .print-bg-white {
+        background-color: white !important;
+    }
+}
+
+@media print {
+    @page {
+        margin: 0;
+        size: auto;
+    }
+    body {
+        margin: 0;
+    }
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    .no-print {
+        display: none !important;
+    }
+}

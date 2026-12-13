@@ -1,0 +1,29 @@
+---
+import type { ResumeData } from '../schemas/resume';
+import SectionTitle from './SectionTitle.astro';
+
+type Props = { skills: ResumeData['skills'] };
+const technical = Astro.props.skills.technical.filter(Boolean);
+const professional = Astro.props.skills.professional.filter(Boolean);
+const groups = [
+  { title: 'Technical', items: technical, style: 'bg-blue-50 text-blue-700' },
+  { title: 'Professional', items: professional, style: 'bg-emerald-50 text-emerald-700' },
+].filter((group) => group.items.length > 0);
+---
+{groups.length > 0 && (
+  <div class="flex flex-col gap-6">
+    <SectionTitle icon="psychology" title="Skills" />
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 print:grid-cols-2">
+      {groups.map((group) => (
+        <div>
+          <h4 class="text-xs font-bold uppercase text-slate-400 mb-3">{group.title}</h4>
+          <div class="flex flex-wrap gap-2">
+            {group.items.map((skill) => (
+              <span class:list={['px-3 py-1.5 text-sm font-medium rounded-lg', group.style]}>{skill}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+)}

@@ -1,0 +1,220 @@
+{
+  "$schema": "https://f7cms.github.io/schema/v1.json",
+  "schemaVersion": 1,
+  "siteType": "resume",
+  "siteName": "Resume",
+  "media": {
+    "provider": "repo"
+  },
+  "collections": [
+    {
+      "name": "resume",
+      "label": "Resume",
+      "files": [
+        {
+          "name": "data",
+          "label": "Resume Details",
+          "file": "src/content/data.json",
+          "format": "json",
+          "fields": [
+            {
+              "name": "profile",
+              "label": "Profile",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "name",
+                  "label": "Full Name",
+                  "type": "string"
+                },
+                {
+                  "name": "title",
+                  "label": "Job Title",
+                  "type": "string"
+                },
+                {
+                  "name": "location",
+                  "label": "Location",
+                  "type": "string"
+                },
+                {
+                  "name": "avatar",
+                  "label": "Profile Picture",
+                  "type": "image"
+                }
+              ]
+            },
+            {
+              "name": "about",
+              "label": "About Me",
+              "type": "markdown",
+              "description": "A short introduction. Markdown: **bold**, *italic*, [link](https://…), blank line for a new paragraph."
+            },
+            {
+              "name": "contact",
+              "label": "Contact",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "email",
+                  "label": "Email",
+                  "type": "string"
+                },
+                {
+                  "name": "phone",
+                  "label": "Phone",
+                  "type": "string"
+                },
+                {
+                  "name": "linkedin",
+                  "label": "LinkedIn",
+                  "type": "object",
+                  "fields": [
+                    {
+                      "name": "text",
+                      "label": "Display Text",
+                      "type": "string"
+                    },
+                    {
+                      "name": "url",
+                      "label": "URL",
+                      "type": "string"
+                    }
+                  ]
+                },
+                {
+                  "name": "website",
+                  "label": "Website",
+                  "type": "object",
+                  "fields": [
+                    {
+                      "name": "text",
+                      "label": "Display Text",
+                      "type": "string"
+                    },
+                    {
+                      "name": "url",
+                      "label": "URL",
+                      "type": "string"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "experience",
+              "label": "Experience",
+              "type": "list",
+              "fields": [
+                {
+                  "name": "role",
+                  "label": "Role / Title",
+                  "type": "string"
+                },
+                {
+                  "name": "company",
+                  "label": "Company",
+                  "type": "string"
+                },
+                {
+                  "name": "period",
+                  "label": "Period",
+                  "type": "string",
+                  "description": "For example: 2021 — Present"
+                },
+                {
+                  "name": "bullets",
+                  "label": "Key Achievements",
+                  "type": "list"
+                }
+              ]
+            },
+            {
+              "name": "education",
+              "label": "Education",
+              "type": "list",
+              "fields": [
+                {
+                  "name": "school",
+                  "label": "School / Institution",
+                  "type": "string"
+                },
+                {
+                  "name": "title",
+                  "label": "Degree / Title",
+                  "type": "string"
+                },
+                {
+                  "name": "year",
+                  "label": "Year",
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "name": "skills",
+              "label": "Skills",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "technical",
+                  "label": "Technical Skills",
+                  "type": "list"
+                },
+                {
+                  "name": "professional",
+                  "label": "Professional Skills",
+                  "type": "list"
+                }
+              ]
+            },
+            {
+              "name": "languages",
+              "label": "Languages",
+              "type": "list",
+              "fields": [
+                {
+                  "name": "name",
+                  "label": "Language",
+                  "type": "string"
+                },
+                {
+                  "name": "level",
+                  "label": "Level",
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "name": "projects",
+              "label": "Featured Projects",
+              "type": "list",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "Project Title",
+                  "type": "string"
+                },
+                {
+                  "name": "description",
+                  "label": "Description",
+                  "type": "text"
+                },
+                {
+                  "name": "tech",
+                  "label": "Technologies",
+                  "type": "string"
+                },
+                {
+                  "name": "url",
+                  "label": "Project URL",
+                  "type": "string"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

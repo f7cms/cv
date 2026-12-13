@@ -1,0 +1,101 @@
+{
+  "profile": {
+    "name": "John Doe",
+    "title": "Senior Software Engineer",
+    "location": "San Francisco, CA",
+    "avatar": "/images/resume/shared/avatar.svg"
+  },
+  "about": "Passionate software engineer with over **5 years of experience** in building scalable web applications. Committed to clean code, user-centric design, and continuous learning. Skilled in modern JavaScript frameworks and cloud architecture, with a proven track record of optimizing performance and leading development teams.",
+  "contact": {
+    "email": "john.doe@example.com",
+    "phone": "+1 (555) 123-4567",
+    "linkedin": {
+      "text": "/in/johndoe",
+      "url": "https://linkedin.com/in/johndoe"
+    },
+    "website": {
+      "text": "johndoe.com",
+      "url": "https://johndoe.com"
+    }
+  },
+  "languages": [
+    {
+      "name": "English",
+      "level": "Native"
+    },
+    {
+      "name": "Turkish",
+      "level": "B2"
+    },
+    {
+      "name": "Spanish",
+      "level": "A2"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Senior Software Engineer",
+      "company": "TechCorp Solutions",
+      "period": "2021 — Present",
+      "bullets": [
+        "Spearheaded the migration of legacy monolith to microservices architecture using Node.js and Docker.",
+        "Mentored junior developers and introduced TDD practices, reducing bug reports by 40%.",
+        "Optimized database queries resulting in a 30% improvement in application load times."
+      ]
+    },
+    {
+      "role": "Frontend Developer",
+      "company": "Creative Agency NY",
+      "period": "2018 — 2021",
+      "bullets": [
+        "Developed responsive UI components for over 20 client websites using React and Tailwind CSS.",
+        "Collaborated with UX designers to implement pixel-perfect designs.",
+        "Improved accessibility scores from 65 to 95+ across all major client projects."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "year": "2014 — 2018",
+      "title": "BS in Computer Science",
+      "school": "University of California, Berkeley"
+    },
+    {
+      "year": "2020",
+      "title": "AWS Certified Architect",
+      "school": "Amazon Web Services"
+    }
+  ],
+  "skills": {
+    "technical": [
+      "JavaScript (ES6+)",
+      "React & Redux",
+      "Node.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Docker",
+      "Git"
+    ],
+    "professional": [
+      "Agile / Scrum",
+      "Team Leadership",
+      "Technical Writing",
+      "System Design"
+    ]
+  },
+  "projects": [
+    {
+      "title": "E-Commerce Dashboard",
+      "tech": "React, Chart.js, Firebase",
+      "description": "A comprehensive analytics dashboard for online retailers featuring real-time sales tracking and inventory management.",
+      "url": "#"
+    },
+    {
+      "title": "Task Master App",
+      "tech": "React Native, TypeScript, Node.js",
+      "description": "Mobile productivity application enabling teams to collaborate on tasks with offline support and push notifications.",
+      "url": "#"
+    }
+  ]
+}

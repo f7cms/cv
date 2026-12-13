@@ -1,0 +1,30 @@
+---
+import type { ResumeData } from '../schemas/resume';
+import SectionTitle from './SectionTitle.astro';
+
+type Props = { projects: ResumeData['projects'] };
+const projects = Astro.props.projects.filter((project) => project.title);
+---
+{projects.length > 0 && (
+  <div class="flex flex-col gap-6">
+    <SectionTitle icon="rocket_launch" title="Featured Projects" />
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 print:grid-cols-2">
+      {projects.map((project) => (
+        <div class="group border border-gray-100 rounded-xl p-5 hover:border-primary/50 hover:shadow-md transition-all bg-white">
+          <div class="flex justify-between items-start">
+            <div>
+              <h3 class="font-bold text-[#111418] group-hover:text-primary transition-colors">{project.title}</h3>
+              {project.tech && <p class="text-xs text-slate-400 mt-1">{project.tech}</p>}
+            </div>
+            {project.url && (
+              <a class="text-slate-400 hover:text-primary transition-colors" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title}`}>
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">open_in_new</span>
+              </a>
+            )}
+          </div>
+          {project.description && <p class="text-sm text-slate-600 mt-3">{project.description}</p>}
+        </div>
+      ))}
+    </div>
+  </div>
+)}

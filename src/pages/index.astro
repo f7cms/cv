@@ -1,0 +1,36 @@
+---
+import { marked } from 'marked';
+import CvLayout from '../template/layouts/CvLayout.astro';
+import Header from '../template/components/Header.astro';
+import ContactBar from '../template/components/ContactBar.astro';
+import AboutSection from '../template/components/AboutSection.astro';
+import Experience from '../template/components/Experience.astro';
+import Education from '../template/components/Education.astro';
+import Skills from '../template/components/Skills.astro';
+import Projects from '../template/components/Projects.astro';
+
+import data from '../content/data.json';
+import { ResumeSchema } from '../template/schemas/resume';
+
+const resume = ResumeSchema.parse(data);
+const aboutHtml = resume.about ? await marked.parse(resume.about) : '';
+const aboutText = resume.about.replace(/[*_`#>[\]()]/g, '').replace(/\s+/g, ' ').trim();
+
+const title = [resume.profile.name, resume.profile.title].filter(Boolean).join(' — ') || 'Resume';
+const description = aboutText.length > 160 ? `${aboutText.slice(0, 157)}…` : aboutText;
+---
+
+<CvLayout title={title} description={description} image={resume.profile.avatar}>
+  <div class="w-full bg-[#f8fafc] p-8 md:p-12 border-b border-gray-100 flex flex-col gap-8">
+    <Header profile={resume.profile} />
+    <ContactBar contact={resume.contact} />
+    <AboutSection aboutHtml={aboutHtml} languages={resume.languages} />
+  </div>
+
+  <section class="w-full p-8 md:p-12 flex flex-col gap-12">
+    <Experience experience={resume.experience} />
+    <Education education={resume.education} />
+    <Skills skills={resume.skills} />
+    <Projects projects={resume.projects} />
+  </section>
+</CvLayout>

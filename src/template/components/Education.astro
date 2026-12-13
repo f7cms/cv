@@ -1,0 +1,21 @@
+---
+import type { ResumeData } from '../schemas/resume';
+import SectionTitle from './SectionTitle.astro';
+
+type Props = { education: ResumeData['education'] };
+const education = Astro.props.education.filter((item) => item.title || item.school);
+---
+{education.length > 0 && (
+  <div class="flex flex-col gap-6">
+    <SectionTitle icon="school" title="Education" />
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 print:grid-cols-2">
+      {education.map((item) => (
+        <div class="flex flex-col gap-1 p-4 rounded-xl border border-gray-100 bg-gray-50/50">
+          {item.year && <span class="text-xs font-bold text-primary uppercase tracking-wide">{item.year}</span>}
+          {item.title && <h3 class="font-bold text-[#111418]">{item.title}</h3>}
+          {item.school && <p class="text-sm text-slate-500">{item.school}</p>}
+        </div>
+      ))}
+    </div>
+  </div>
+)}

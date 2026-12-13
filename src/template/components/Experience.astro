@@ -1,0 +1,35 @@
+---
+import type { ResumeData } from '../schemas/resume';
+import SectionTitle from './SectionTitle.astro';
+
+type Props = { experience: ResumeData['experience'] };
+const experience = Astro.props.experience.filter((job) => job.role || job.company);
+---
+{experience.length > 0 && (
+  <div class="flex flex-col gap-6">
+    <SectionTitle icon="work" title="Experience" />
+    <div class="flex flex-col gap-8 relative pl-2">
+      <div class="absolute left-2 top-2 bottom-2 w-0.5 bg-gray-100 hidden md:block print:block"></div>
+      {experience.map((job, index) => {
+        const bullets = job.bullets.filter(Boolean);
+        return (
+          <div class="relative md:pl-8 flex flex-col gap-2 print:pl-8">
+            <div class:list={['absolute -left-[7px] top-1.5 h-4 w-4 rounded-full border-4 border-white hidden md:block print:block z-10', index === 0 ? 'bg-primary' : 'bg-gray-300']}></div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between mb-1">
+              <h3 class="text-lg font-bold text-[#111418]">{job.role}</h3>
+              {job.period && (
+                <span class:list={['text-sm font-medium', index === 0 ? 'text-primary bg-primary/5 px-2 py-0.5 rounded' : 'text-slate-500']}>{job.period}</span>
+              )}
+            </div>
+            {job.company && <div class="text-sm font-semibold text-slate-500 mb-2">{job.company}</div>}
+            {bullets.length > 0 && (
+              <ul class:list={['list-disc list-outside ml-4 text-slate-600 text-sm space-y-1', index === 0 ? 'marker:text-primary' : 'marker:text-gray-400']}>
+                {bullets.map((bullet) => <li>{bullet}</li>)}
+              </ul>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  </div>
+)}

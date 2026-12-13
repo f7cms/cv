@@ -1,0 +1,10 @@
+---
+type Props = { icon: string; title: string };
+const { icon, title } = Astro.props;
+---
+<div class="flex items-center gap-3 border-b border-gray-100 pb-2">
+  <div class="p-2 bg-primary/10 rounded-lg text-primary">
+    <span class="material-symbols-outlined" aria-hidden="true">{icon}</span>
+  </div>
+  <h2 class="text-xl font-bold tracking-tight text-[#111418] uppercase">{title}</h2>
+</div>
