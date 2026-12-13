@@ -3,6 +3,8 @@
 A clean, printable one-page resume built with **Astro**, **Tailwind CSS v4** and **Bun**, deployed to GitHub
 Pages.
 
+**Live demo:** [f7cms.github.io/resume](https://f7cms.github.io/resume/)
+
 ## Features
 
 - One JSON file holds the whole resume: `src/content/data.json`.
