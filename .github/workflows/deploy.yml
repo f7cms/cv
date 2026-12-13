@@ -23,10 +23,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
-      # Astro 6+ needs Node.js 22.12 or newer.
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
       - id: pages
         uses: actions/configure-pages@v5
       - run: bun install --frozen-lockfile
