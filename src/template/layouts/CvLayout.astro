@@ -1,9 +1,10 @@
 ---
+import Footer from '../components/Footer.astro';
 import '../../styles/global.css';
 import { withBase } from '../../lib/withBase';
 
-type Props = { title: string; description: string; image: string };
-const { title, description, image } = Astro.props;
+type Props = { title: string; description: string; image: string; name: string };
+const { title, description, image, name } = Astro.props;
 
 const imageUrl = image && Astro.site ? new URL(withBase(image), Astro.site).href : '';
 ---
@@ -38,5 +39,6 @@ const imageUrl = image && Astro.site ? new URL(withBase(image), Astro.site).href
     <main class="w-full max-w-[900px] bg-white shadow-xl rounded-xl overflow-hidden flex flex-col print-shadow-none print-bg-white print:w-full print:max-w-full">
       <slot />
     </main>
+    <Footer name={name} />
   </body>
 </html>

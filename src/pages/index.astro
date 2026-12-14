@@ -20,7 +20,7 @@ const title = [resume.profile.name, resume.profile.title].filter(Boolean).join('
 const description = aboutText.length > 160 ? `${aboutText.slice(0, 157)}…` : aboutText;
 ---
 
-<CvLayout title={title} description={description} image={resume.profile.avatar}>
+<CvLayout title={title} description={description} image={resume.profile.avatar} name={resume.profile.name}>
   <div class="w-full bg-[#f8fafc] p-8 md:p-12 border-b border-gray-100 flex flex-col gap-8">
     <Header profile={resume.profile} />
     <ContactBar contact={resume.contact} />

@@ -1,0 +1,12 @@
+---
+type Props = { name: string };
+const { name } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="no-print mt-6 text-center text-xs text-slate-400">
+  {name && <span>© {year} {name} · </span>}Made with <a
+    href="https://f7cms.com/?ref=cv"
+    target="_blank"
+    rel="nofollow noopener"
+    class="underline-offset-2 hover:underline">F7CMS</a>
+</footer>
