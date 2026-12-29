@@ -216,5 +216,27 @@
         }
       ]
     }
-  ]
+  ],
+  "template": {
+    "repo": "f7cms/cv",
+    "version": "1.1.0",
+    "files": [
+      "src/template/**",
+      "src/lib/**",
+      "src/pages/**",
+      "src/styles/**",
+      "public/favicon.svg",
+      "astro.config.mjs",
+      "tsconfig.json",
+      "package.json",
+      "bun.lock",
+      ".github/workflows/deploy.yml",
+      ".gitignore",
+      ".nojekyll",
+      "f7cms.config.json",
+      "README.md",
+      "CHANGELOG.md",
+      "LICENSE"
+    ]
+  }
 }

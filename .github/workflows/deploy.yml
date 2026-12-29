@@ -2,7 +2,9 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    # F7CMS applies a template update on an `f7cms/update-*` branch first: it is built (never published) with the
+    # site's own content, and reaches `main` only if that build passes.
+    branches: [main, 'f7cms/update-*']
   workflow_dispatch:
 
 permissions:
@@ -11,7 +13,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: ${{ startsWith(github.ref, 'refs/heads/f7cms/update-') && github.ref || 'pages' }}
   cancel-in-progress: false
 
 jobs:
@@ -30,12 +32,14 @@ jobs:
         env:
           ASTRO_SITE: ${{ steps.pages.outputs.origin }}
           ASTRO_BASE: ${{ steps.pages.outputs.base_path }}
-      - uses: actions/upload-pages-artifact@v3
+      - if: ${{ !startsWith(github.ref, 'refs/heads/f7cms/update-') }}
+        uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
     needs: build
+    if: ${{ !startsWith(github.ref, 'refs/heads/f7cms/update-') }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages

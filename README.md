@@ -29,6 +29,14 @@ Open `src/content/data.json` (or edit it in F7CMS):
 | `languages` | Languages with a level |
 | `projects` | Featured projects with description, technologies and an optional link |
 
+## Updates
+
+F7CMS tells you when a new version of this template is out and shows what changed (`CHANGELOG.md`). An update
+replaces only the template's own files, listed under `template.files` in `f7cms.config.json`; your content and
+pictures stay as they are. If you changed one of those files yourself, F7CMS shows it and leaves it alone unless you
+choose otherwise. The update is built with your content on an `f7cms/update-*` branch first and goes live only if
+that build works.
+
 ## Development
 
 Requires [Bun](https://bun.sh/) and Node.js 22.12 or newer.
