@@ -3,6 +3,7 @@
   Screen: photo, icons, hover, timeline and cards.
   Print ("Download PDF"): one column, no icons or buttons, every address written out, A4. That is what an ATS reads.
   Both views show the same words; only the layout differs.
+  F7CMS's CV editor previews the resume with a copy of this file (classes prefixed cv-), regenerated when it changes.
 */
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/lora';
