@@ -2,18 +2,18 @@
   "$schema": "https://f7cms.github.io/schema/v1.json",
   "schemaVersion": 1,
   "siteType": "resume",
-  "siteName": "Resume",
+  "siteName": "CV",
   "media": {
     "provider": "repo"
   },
   "collections": [
     {
       "name": "resume",
-      "label": "Resume",
+      "label": "CV",
       "files": [
         {
           "name": "data",
-          "label": "Resume Details",
+          "label": "CV",
           "file": "src/content/data.json",
           "format": "json",
           "fields": [
@@ -86,7 +86,7 @@
                       "name": "url",
                       "label": "LinkedIn profile URL",
                       "type": "string",
-                      "description": "e.g. https://linkedin.com/in/yourname. The page shows @yourname; the PDF writes the address out."
+                      "description": "e.g. https://linkedin.com/in/yourname. The page shows /in/yourname; the PDF writes the address out."
                     }
                   ]
                 },
@@ -304,7 +304,7 @@
   ],
   "template": {
     "repo": "f7cms/cv",
-    "version": "2.0.1",
+    "version": "2.0.2",
     "files": [
       "src/template/**",
       "src/lib/**",

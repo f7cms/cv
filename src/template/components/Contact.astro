@@ -8,14 +8,16 @@ type Props = { contact: ResumeData['contact'] };
 const { contact } = Astro.props;
 
 // `web` is what the page shows, `paper` what the PDF prints. Social profiles read as @handle on the page (the tile
-// already names the network); paper always writes the address out, so a printed CV still says where to go.
+// already names the network), LinkedIn as its own /in/name; paper always writes the address out, so a printed CV
+// still says where to go.
 type Item = { label: string; href: string; web: string; paper: string; icon?: IconName; path?: string; copy?: string };
 
-const profileItem = (url: string, fallback: string, name?: string, path?: string): Item | null => {
+const profileItem = (url: string, fallback: string, name?: string, logo?: string): Item | null => {
   if (!url && !fallback) return null;
   const href = isLink(url) ? url : url ? `https://${written(url)}` : '';
-  const shown = handleOf(href) || fallback || written(url);
-  return { label: name ?? 'Link', href, web: shown, paper: href ? written(href) : fallback, path, icon: path ? undefined : 'web' };
+  const path = href ? written(href).replace(/^[^/]*/, '') : '';
+  const shown = (name === 'LinkedIn' ? path : handleOf(href)) || fallback || written(url);
+  return { label: name ?? 'Link', href, web: shown, paper: href ? written(href) : fallback, path: logo, icon: logo ? undefined : 'web' };
 };
 
 const items: Item[] = [];

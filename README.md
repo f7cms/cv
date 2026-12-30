@@ -25,7 +25,7 @@ Open `src/content/data.json` (or edit it in F7CMS):
 | --- | --- |
 | `profile` | Name, job title, location, profile picture (`/images/...` from `public/`, or a full URL), `showPhoto`, `openToWork` |
 | `about` | A short introduction in Markdown |
-| `contact` | Email, phone, LinkedIn `url`, `links` (other profiles: GitHub, X, Behance…, shown as @handle) and website (`text` is shown, `url` is the link) |
+| `contact` | Email, phone, LinkedIn `url` (shown as /in/name), `links` (other profiles: GitHub, X, Behance…, shown as @handle) and website (`text` is shown, `url` is the link) |
 | `experience` | Roles with company, period, location and key achievements (numbers like 40% are highlighted, `**bold**` works) |
 | `education` | Schools and degrees |
 | `certifications` | Certificates with the year and who issued them |

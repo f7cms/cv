@@ -2,6 +2,11 @@
 
 F7CMS shows the notes between your site's version and the new one before you update.
 
+## 2.0.2 — 2026-12-30
+
+- LinkedIn shows as /in/yourname on the page, the way LinkedIn writes it (the PDF still writes the full address).
+- F7CMS calls this site's content "CV".
+
 ## 2.0.1 — 2026-12-30
 
 - Update notes read as plain text in F7CMS.
