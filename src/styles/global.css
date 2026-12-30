@@ -186,7 +186,8 @@ h1, h2, h3, p { margin: 0; }
   .place { font-size: 9pt; color: var(--muted); margin-top: 2px; }
 
   .contact { display: flex; flex-wrap: wrap; margin-top: 7px; font-size: 9pt; color: var(--muted); }
-  .contact li + li::before { content: '·'; padding: 0 7px; color: var(--faint); }
+  /* Separators end a line, never start one: a list that wraps continues on a clean line. */
+  .contact li:not(:last-child)::after { content: '·'; padding: 0 7px; color: var(--faint); }
   .contact a, .contact a > span, .val { display: inline; }
 
   .intro > div, .sec { margin-top: 13px; }
@@ -194,8 +195,8 @@ h1, h2, h3, p { margin: 0; }
   h2::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
   .summary { line-height: 1.45; }
   .summary a { color: var(--ink); }
-  .langs, .chips { display: flex; flex-wrap: wrap; }
-  .langs li + li::before, .chips li + li::before { content: '/'; padding: 0 6px; color: var(--faint); }
+  .langs, .chips { display: flex; flex-wrap: wrap; row-gap: 2px; line-height: 1.4; }
+  .langs li:not(:last-child)::after, .chips li:not(:last-child)::after { content: '/'; padding: 0 6px; color: var(--faint); }
   .langs small { font-size: inherit; color: var(--muted); }
 
   .job, .card { break-inside: avoid; padding: 5px 0 7px; display: block; }
@@ -211,7 +212,7 @@ h1, h2, h3, p { margin: 0; }
 
   .link-text { font-size: 9pt; font-weight: 400; }
   .tech { display: flex; flex-wrap: wrap; font-size: 9pt; color: var(--muted); margin-top: 1px; }
-  .tech li + li::before { content: ' · '; white-space: pre; }
+  .tech li:not(:last-child)::after { content: ' · '; white-space: pre; }
   .desc { margin-top: 3px; line-height: 1.4; }
 
   .card.entry { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; }
@@ -220,7 +221,7 @@ h1, h2, h3, p { margin: 0; }
   .year { grid-column: 2; grid-row: 1; font-size: 9pt; color: var(--muted); }
   .school { color: var(--muted); font-size: 9.5pt; }
 
-  .skills { display: grid; grid-template-columns: 26mm 1fr; gap: 4px 12px; }
+  .skills { display: grid; grid-template-columns: 26mm 1fr; gap: 6px 12px; align-items: baseline; }
   .skills > div { display: contents; }
-  .skills h3 { font-size: 9pt; font-weight: 600; }
+  .skills h3 { font-size: 9pt; font-weight: 600; line-height: 1.4; }
 }

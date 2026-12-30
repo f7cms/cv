@@ -2,6 +2,11 @@
 
 F7CMS shows the notes between your site's version and the new one before you update.
 
+## 2.0.3 — 2026-12-30
+
+- PDF: long skill and language lists that wrap to a second line no longer run into the next row, and a wrapped line
+  no longer starts with a separator.
+
 ## 2.0.2 — 2026-12-30
 
 - LinkedIn shows as /in/yourname on the page, the way LinkedIn writes it (the PDF still writes the full address).
