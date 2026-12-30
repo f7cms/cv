@@ -2,19 +2,23 @@
 
 F7CMS shows the notes between your site's version and the new one before you update.
 
+## 2.0.1 — 2026-12-30
+
+- Update notes read as plain text in F7CMS.
+
 ## 2.0.0 — 2026-12-30
 
 This is a bigger update: the resume has a new design. Your content stays as it is; a few new, optional fields are
 added in F7CMS.
 
-- **Two views of the same resume.** The page keeps its photo, icons, timeline and cards, now with hover effects and a
-  "Copy" button for your email and phone. **Download PDF** prints a clean one-column version made for applicant
+- Two views of the same resume. The page keeps its photo, icons, timeline and cards, now with hover effects and a
+  "Copy" button for your email and phone. Download PDF prints a clean one-column version made for applicant
   tracking systems (ATS): no icons, every link written out, A4.
 - Icons no longer come from an icon font, so no stray words such as "work" or "location_on" end up in the PDF text.
-- New optional fields: **Show my photo**, an **Open to new roles** badge, **Other profiles** (GitHub, X, Behance…,
-  shown as @handle), a **location** per job, and **Certifications** apart from Education.
-- **Look:** choose the font (Inter or Lora) and an accent colour (Blue, Green or Ink).
-- Numbers that carry a result (40%, 3x, 20+) are highlighted in your achievements; **bold** works too.
+- New optional fields: Show my photo, an Open to new roles badge, Other profiles (GitHub, X, Behance…,
+  shown as @handle), a location per job, and Certifications apart from Education.
+- Look: choose the font (Inter or Lora) and an accent colour (Blue, Green or Ink).
+- Numbers that carry a result (40%, 3x, 20+) are highlighted in your achievements; bold text works too.
 - Fonts are part of your site now, so the page no longer loads anything from Google Fonts.
 - If you listed a certificate under Education, it stays there; move it to Certifications whenever you like.
 
