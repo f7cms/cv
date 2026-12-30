@@ -2,6 +2,11 @@
 
 F7CMS shows the notes between your site's version and the new one before you update.
 
+## 2.0.5 — 2026-12-30
+
+- The Copy buttons on email and phone are now the familiar copy icon, with a small "Copy" tooltip. Once copied, the
+  icon turns into a green tick and the tooltip says "Copied".
+
 ## 2.0.4 — 2026-12-30
 
 - In a narrow window the Copy buttons on email and phone no longer cover the address. They show when you point at

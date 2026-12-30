@@ -31,6 +31,7 @@ const imageUrl = image && Astro.site ? new URL(withBase(image), Astro.site).href
     </main>
     <Footer name={name} />
     <button type="button" class="download" onclick="window.print()"><Icon name="down" />Download PDF</button>
+    <p id="copy-status" class="sr-only" aria-live="polite"></p>
     <script>
       // Copy email or phone in one click: the most common thing a recruiter does with them.
       document.querySelectorAll<HTMLButtonElement>('.copy').forEach((button) => {
@@ -40,11 +41,15 @@ const imageUrl = image && Astro.site ? new URL(withBase(image), Astro.site).href
           } catch {
             return;
           }
-          button.textContent = 'Copied';
+          // The icon turns into a tick and the tooltip says so; screen readers hear it from the status line.
+          const status = document.getElementById('copy-status');
           button.dataset.done = '';
+          button.dataset.tip = 'Copied';
+          if (status) status.textContent = 'Copied';
           setTimeout(() => {
-            button.textContent = 'Copy';
             delete button.dataset.done;
+            button.dataset.tip = 'Copy';
+            if (status) status.textContent = '';
           }, 1600);
         });
       });

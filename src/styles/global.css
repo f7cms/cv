@@ -46,6 +46,9 @@ h1, h2, h3, p { margin: 0; }
 .summary ul { list-style: disc; padding-left: 1.2em; }
 
 /* ============================================ SCREEN ============================================ */
+/* Read by screen readers only (the "Copied" announcement). */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
 @media screen {
   body { background: var(--desk); display: flex; flex-direction: column; align-items: center; padding: 32px 16px 110px; }
   .pdf-only { display: none; }
@@ -76,10 +79,22 @@ h1, h2, h3, p { margin: 0; }
   .contact a[href]:hover .tile { background: var(--accent); color: #fff; }
   .label { display: block; font-size: 12px; color: var(--muted); line-height: 1.2; }
   .val { display: block; font-size: 13px; font-weight: 600; line-height: 1.3; word-break: break-word; }
+  /* Copy is the familiar two-squares icon; it turns into a tick once copied. The tooltip names it for anyone who does
+     not know the icon (screen readers get the button's label). */
   .copy {
-    position: absolute; right: 6px; top: 50%; translate: 0 -50%; opacity: 0; border: 1px solid var(--rule); background: #fff; color: var(--muted);
-    border-radius: 8px; padding: 4px 8px; font: 600 11px/1 var(--face); cursor: pointer; transition: opacity 0.2s;
+    position: absolute; right: 6px; top: 50%; translate: 0 -50%; opacity: 0; display: grid; place-items: center; width: 28px; height: 28px;
+    padding: 0; border: 1px solid var(--rule); background: #fff; color: var(--muted); border-radius: 8px; cursor: pointer;
+    transition: opacity 0.2s, color 0.2s;
   }
+  .copy .ic { width: 15px; height: 15px; grid-area: 1 / 1; }
+  .copy .ic + .ic, .copy[data-done] .ic:first-child { display: none; }
+  .copy[data-done] .ic + .ic { display: block; }
+  .copy:hover { color: var(--ink); }
+  .copy::after {
+    content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); left: 50%; translate: -50% 0; padding: 3px 7px; border-radius: 6px;
+    background: var(--ink); color: #fff; font: 600 11px/1.2 var(--face); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.15s;
+  }
+  .copy:hover::after, .copy:focus-visible::after, .copy[data-done]::after { opacity: 1; }
   .contact li:hover .copy, .copy:focus-visible { opacity: 1; }
   .copy[data-done] { color: #047857; border-color: #a7f3d0; background: #ecfdf5; }
 

@@ -56,7 +56,11 @@ if (site.url || site.text) {
             )}
           </span>
         </a>
-        {item.copy && <button class="copy" type="button" data-copy={item.copy} aria-label={`Copy ${item.label.toLowerCase()}`}>Copy</button>}
+        {item.copy && (
+          <button class="copy" type="button" data-copy={item.copy} data-tip="Copy" aria-label={`Copy ${item.label.toLowerCase()}`}>
+            <Icon name="copy" /><Icon name="check" />
+          </button>
+        )}
       </li>
     ))}
   </ul>
