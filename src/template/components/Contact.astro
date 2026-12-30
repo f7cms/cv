@@ -1,0 +1,61 @@
+---
+import type { ResumeData } from '../schemas/resume';
+import { LINKEDIN_PATH, profileOf } from '../lib/links';
+import { handleOf, isExternal, isLink, telHref, written } from '../lib/text';
+import Icon, { type IconName } from './Icon.astro';
+
+type Props = { contact: ResumeData['contact'] };
+const { contact } = Astro.props;
+
+// `web` is what the page shows, `paper` what the PDF prints. Social profiles read as @handle on the page (the tile
+// already names the network); paper always writes the address out, so a printed CV still says where to go.
+type Item = { label: string; href: string; web: string; paper: string; icon?: IconName; path?: string; copy?: string };
+
+const profileItem = (url: string, fallback: string, name?: string, path?: string): Item | null => {
+  if (!url && !fallback) return null;
+  const href = isLink(url) ? url : url ? `https://${written(url)}` : '';
+  const shown = handleOf(href) || fallback || written(url);
+  return { label: name ?? 'Link', href, web: shown, paper: href ? written(href) : fallback, path, icon: path ? undefined : 'web' };
+};
+
+const items: Item[] = [];
+if (contact.email) items.push({ label: 'Email', href: `mailto:${contact.email}`, web: contact.email, paper: contact.email, icon: 'mail', copy: contact.email });
+if (contact.phone) items.push({ label: 'Phone', href: telHref(contact.phone), web: contact.phone, paper: contact.phone, icon: 'phone', copy: contact.phone });
+const linkedin = profileItem(contact.linkedin.url, contact.linkedin.text, 'LinkedIn', LINKEDIN_PATH);
+if (linkedin) items.push(linkedin);
+for (const url of contact.links) {
+  const { name, path } = profileOf(url);
+  const item = name === 'Link' ? null : profileItem(url, '', name, path);
+  if (item) items.push(item);
+  else if (url) items.push({ label: 'Website', href: isLink(url) ? url : `https://${written(url)}`, web: written(url), paper: written(url), icon: 'web' });
+}
+const site = contact.website;
+if (site.url || site.text) {
+  const href = site.url ? (isLink(site.url) ? site.url : `https://${written(site.url)}`) : '';
+  items.push({ label: 'Website', href, web: site.text || written(site.url), paper: href ? written(href) : site.text, icon: 'web' });
+}
+---
+{items.length > 0 && (
+  <ul class="contact">
+    {items.map((item) => (
+      <li>
+        <a
+          href={item.href || undefined}
+          target={item.href && isExternal(item.href) ? '_blank' : undefined}
+          rel={item.href && isExternal(item.href) ? 'noopener noreferrer' : undefined}
+        >
+          <span class="tile"><Icon name={item.icon} path={item.path} /></span>
+          <span>
+            <span class="label">{item.label}</span>
+            {item.web === item.paper ? (
+              <span class="val">{item.web}</span>
+            ) : (
+              <span class="val"><span class="web-only">{item.web}</span><span class="pdf-only">{item.paper}</span></span>
+            )}
+          </span>
+        </a>
+        {item.copy && <button class="copy" type="button" data-copy={item.copy} aria-label={`Copy ${item.label.toLowerCase()}`}>Copy</button>}
+      </li>
+    ))}
+  </ul>
+)}

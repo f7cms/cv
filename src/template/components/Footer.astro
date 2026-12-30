@@ -3,10 +3,6 @@ type Props = { name: string };
 const { name } = Astro.props;
 const year = new Date().getFullYear();
 ---
-<footer class="no-print mt-6 text-center text-xs text-slate-400">
-  {name && <span>© {year} {name} · </span>}Made with <a
-    href="https://f7cms.com/?ref=cv"
-    target="_blank"
-    rel="nofollow noopener"
-    class="underline decoration-current/30 underline-offset-2 transition-colors hover:decoration-current hover:text-slate-600">F7CMS</a>
+<footer class="cv-foot">
+  {name && <span>© {year} {name} · </span>}Made with <a href="https://f7cms.com/?ref=cv" target="_blank" rel="nofollow noopener">F7CMS</a>
 </footer>

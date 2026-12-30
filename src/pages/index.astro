@@ -2,12 +2,12 @@
 import { marked } from 'marked';
 import CvLayout from '../template/layouts/CvLayout.astro';
 import Header from '../template/components/Header.astro';
-import ContactBar from '../template/components/ContactBar.astro';
-import AboutSection from '../template/components/AboutSection.astro';
+import Contact from '../template/components/Contact.astro';
+import Intro from '../template/components/Intro.astro';
 import Experience from '../template/components/Experience.astro';
-import Education from '../template/components/Education.astro';
-import Skills from '../template/components/Skills.astro';
 import Projects from '../template/components/Projects.astro';
+import Entries from '../template/components/Entries.astro';
+import Skills from '../template/components/Skills.astro';
 
 import data from '../content/data.json';
 import { ResumeSchema } from '../template/schemas/resume';
@@ -18,19 +18,28 @@ const aboutText = resume.about.replace(/[*_`#>[\]()]/g, '').replace(/\s+/g, ' ')
 
 const title = [resume.profile.name, resume.profile.title].filter(Boolean).join(' — ') || 'Resume';
 const description = aboutText.length > 160 ? `${aboutText.slice(0, 157)}…` : aboutText;
+const education = resume.education.map((entry) => ({ year: entry.year, title: entry.title, by: entry.school }));
+const certifications = resume.certifications.map((entry) => ({ year: entry.year, title: entry.title, by: entry.issuer }));
 ---
 
-<CvLayout title={title} description={description} image={resume.profile.avatar} name={resume.profile.name}>
-  <div class="w-full bg-[#f8fafc] p-8 md:p-12 border-b border-gray-100 flex flex-col gap-8">
+<CvLayout
+  title={title}
+  description={description}
+  image={resume.profile.avatar}
+  name={resume.profile.name}
+  font={resume.look.font}
+  accent={resume.look.accent}
+>
+  <div class="top">
     <Header profile={resume.profile} />
-    <ContactBar contact={resume.contact} />
-    <AboutSection aboutHtml={aboutHtml} languages={resume.languages} />
+    <Contact contact={resume.contact} />
+    <Intro aboutHtml={aboutHtml} languages={resume.languages} />
   </div>
-
-  <section class="w-full p-8 md:p-12 flex flex-col gap-12">
+  <div class="body">
     <Experience experience={resume.experience} />
-    <Education education={resume.education} />
-    <Skills skills={resume.skills} />
     <Projects projects={resume.projects} />
-  </section>
+    <Entries id="s-edu" icon="school" title="Education" entries={education} />
+    <Entries id="s-cert" icon="badge" title="Certifications" entries={certifications} />
+    <Skills skills={resume.skills} />
+  </div>
 </CvLayout>

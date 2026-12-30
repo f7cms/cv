@@ -41,6 +41,18 @@
                   "name": "avatar",
                   "label": "Profile Picture",
                   "type": "image"
+                },
+                {
+                  "name": "showPhoto",
+                  "label": "Show my photo",
+                  "type": "boolean",
+                  "description": "On the page and in the PDF."
+                },
+                {
+                  "name": "openToWork",
+                  "label": "Open to new roles",
+                  "type": "boolean",
+                  "description": "Shows a small \"Open to new roles\" badge on the page (not in the PDF)."
                 }
               ]
             },
@@ -71,16 +83,18 @@
                   "type": "object",
                   "fields": [
                     {
-                      "name": "text",
-                      "label": "Display Text",
-                      "type": "string"
-                    },
-                    {
                       "name": "url",
-                      "label": "URL",
-                      "type": "string"
+                      "label": "LinkedIn profile URL",
+                      "type": "string",
+                      "description": "e.g. https://linkedin.com/in/yourname. The page shows @yourname; the PDF writes the address out."
                     }
                   ]
+                },
+                {
+                  "name": "links",
+                  "label": "Other profiles",
+                  "type": "list",
+                  "description": "GitHub, GitLab, X, Behance, Dribbble, Medium, Stack Overflow… One address per item; the logo and @handle come from the address."
                 },
                 {
                   "name": "website",
@@ -97,7 +111,8 @@
                       "label": "URL",
                       "type": "string"
                     }
-                  ]
+                  ],
+                  "description": "Your own site. Display Text is shown on the page; the PDF writes the address out."
                 }
               ]
             },
@@ -123,9 +138,16 @@
                   "description": "For example: 2021 — Present"
                 },
                 {
+                  "name": "location",
+                  "label": "Location",
+                  "type": "string",
+                  "description": "Optional, e.g. \"Berlin · Remote\"."
+                },
+                {
                   "name": "bullets",
                   "label": "Key Achievements",
-                  "type": "list"
+                  "type": "list",
+                  "description": "Key achievements, one per item. Numbers like 40%, 3x or 20+ are highlighted; **bold** works too."
                 }
               ]
             },
@@ -142,6 +164,28 @@
                 {
                   "name": "title",
                   "label": "Degree / Title",
+                  "type": "string"
+                },
+                {
+                  "name": "year",
+                  "label": "Year",
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "name": "certifications",
+              "label": "Certifications",
+              "type": "list",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "Certificate",
+                  "type": "string"
+                },
+                {
+                  "name": "issuer",
+                  "label": "Issued by",
                   "type": "string"
                 },
                 {
@@ -211,6 +255,47 @@
                   "type": "string"
                 }
               ]
+            },
+            {
+              "name": "look",
+              "label": "Look",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "font",
+                  "label": "Font",
+                  "type": "select",
+                  "options": [
+                    {
+                      "value": "inter",
+                      "label": "Inter (sans-serif)"
+                    },
+                    {
+                      "value": "lora",
+                      "label": "Lora (serif)"
+                    }
+                  ]
+                },
+                {
+                  "name": "accent",
+                  "label": "Accent colour",
+                  "type": "select",
+                  "options": [
+                    {
+                      "value": "blue",
+                      "label": "Blue"
+                    },
+                    {
+                      "value": "green",
+                      "label": "Green"
+                    },
+                    {
+                      "value": "ink",
+                      "label": "Ink (dark slate)"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -219,7 +304,7 @@
   ],
   "template": {
     "repo": "f7cms/cv",
-    "version": "1.1.0",
+    "version": "2.0.0",
     "files": [
       "src/template/**",
       "src/lib/**",

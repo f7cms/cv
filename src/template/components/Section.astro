@@ -1,0 +1,10 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+
+type Props = { id: string; icon: IconName; title: string };
+const { id, icon, title } = Astro.props;
+---
+<section class="sec reveal" aria-labelledby={id}>
+  <h2 id={id}><span class="tile"><Icon name={icon} /></span>{title}</h2>
+  <slot />
+</section>

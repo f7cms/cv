@@ -1,15 +1,16 @@
 ---
 import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
 import '../../styles/global.css';
 import { withBase } from '../../lib/withBase';
 
-type Props = { title: string; description: string; image: string; name: string };
-const { title, description, image, name } = Astro.props;
+type Props = { title: string; description: string; image: string; name: string; font: string; accent: string };
+const { title, description, image, name, font, accent } = Astro.props;
 
 const imageUrl = image && Astro.site ? new URL(withBase(image), Astro.site).href : '';
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-font={font} data-accent={accent}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -22,23 +23,43 @@ const imageUrl = image && Astro.site ? new URL(withBase(image), Astro.site).href
     {imageUrl && <meta property="og:image" content={imageUrl} />}
     {Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />}
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
-    <link href="https://fonts.googleapis.com" rel="preconnect" />
-    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
-  <body class="bg-background-light min-h-screen font-display text-[#111418] flex flex-col items-center py-8 sm:px-6">
-    <button
-      type="button"
-      class="no-print fixed bottom-8 right-8 z-50 flex items-center justify-center gap-2 bg-primary hover:bg-blue-600 text-white px-6 py-3 rounded-full shadow-lg transition-all transform hover:scale-105 font-bold"
-      onclick="window.print()"
-    >
-      <span class="material-symbols-outlined" aria-hidden="true">download</span>
-      <span>Download PDF</span>
-    </button>
-    <main class="w-full max-w-[900px] bg-white shadow-xl rounded-xl overflow-hidden flex flex-col print-shadow-none print-bg-white print:w-full print:max-w-full">
+  <body>
+    <main class="cv" itemscope itemtype="https://schema.org/Person">
       <slot />
     </main>
     <Footer name={name} />
+    <button type="button" class="download" onclick="window.print()"><Icon name="down" />Download PDF</button>
+    <script>
+      // Copy email or phone in one click: the most common thing a recruiter does with them.
+      document.querySelectorAll<HTMLButtonElement>('.copy').forEach((button) => {
+        button.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(button.dataset.copy ?? '');
+          } catch {
+            return;
+          }
+          button.textContent = 'Copied';
+          button.dataset.done = '';
+          setTimeout(() => {
+            button.textContent = 'Copy';
+            delete button.dataset.done;
+          }, 1600);
+        });
+      });
+
+      // Sections rise in once as they come into view (CSS skips it for people who ask for less motion).
+      const observer = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('in');
+            observer.unobserve(entry.target);
+          }),
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll('.reveal').forEach((section) => observer.observe(section));
+    </script>
   </body>
 </html>

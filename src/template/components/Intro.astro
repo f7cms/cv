@@ -1,0 +1,28 @@
+---
+import type { ResumeData } from '../schemas/resume';
+import Icon from './Icon.astro';
+
+type Props = { aboutHtml: string; languages: ResumeData['languages'] };
+const { aboutHtml } = Astro.props;
+const languages = Astro.props.languages.filter((language) => language.name);
+---
+{(aboutHtml || languages.length > 0) && (
+  <div class:list={['intro', { single: !aboutHtml || languages.length === 0 }]}>
+    {aboutHtml && (
+      <div>
+        <h2><Icon name="user" />About me</h2>
+        <div class="summary" set:html={aboutHtml} />
+      </div>
+    )}
+    {languages.length > 0 && (
+      <div>
+        <h2><Icon name="lang" />Languages</h2>
+        <ul class="langs">
+          {languages.map((language) => (
+            <li>{language.name}{language.level && <small> ({language.level})</small>}</li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </div>
+)}

@@ -1,0 +1,22 @@
+---
+import type { IconName } from './Icon.astro';
+import Section from './Section.astro';
+
+// Education and Certifications share one shape: a year, a title and who gave it.
+type Props = { id: string; icon: IconName; title: string; entries: { year: string; title: string; by: string }[] };
+const { id, icon, title } = Astro.props;
+const entries = Astro.props.entries.filter((entry) => entry.title);
+---
+{entries.length > 0 && (
+  <Section id={id} icon={icon} title={title}>
+    <div class="cards">
+      {entries.map((entry) => (
+        <div class="card entry">
+          {entry.year && <span class="year">{entry.year}</span>}
+          <h3>{entry.title}</h3>
+          {entry.by && <p class="school">{entry.by}</p>}
+        </div>
+      ))}
+    </div>
+  </Section>
+)}
