@@ -2,6 +2,11 @@
 
 F7CMS shows the notes between your site's version and the new one before you update.
 
+## 2.0.4 — 2026-12-30
+
+- In a narrow window the Copy buttons on email and phone no longer cover the address. They show when you point at
+  the row, as on a wide screen; on phones and tablets they sit next to the address.
+
 ## 2.0.3 — 2026-12-30
 
 - PDF: long skill and language lists that wrap to a second line no longer run into the next row, and a wrapped line

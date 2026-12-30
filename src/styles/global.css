@@ -165,7 +165,14 @@ h1, h2, h3, p { margin: 0; }
     .top, .body { padding-left: 22px; padding-right: 22px; }
     .intro, .cards { grid-template-columns: 1fr; }
     h1 { font-size: 32px; }
-    .copy { opacity: 1; }
+  }
+
+  /* Touch screens cannot hover, so Copy is always there: beside the address, never on top of it. A narrow window
+     with a mouse keeps the hover button (it is the pointer that matters, not the width). */
+  @media (hover: none) {
+    .contact li { display: flex; align-items: center; gap: 6px; }
+    .contact li > a { flex: 1; min-width: 0; }
+    .copy { position: static; translate: none; opacity: 1; flex: none; }
   }
 }
 

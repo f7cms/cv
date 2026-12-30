@@ -304,7 +304,7 @@
   ],
   "template": {
     "repo": "f7cms/cv",
-    "version": "2.0.3",
+    "version": "2.0.4",
     "files": [
       "src/template/**",
       "src/lib/**",
