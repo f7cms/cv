@@ -1,25 +1,25 @@
 {
   "profile": {
-    "name": "John Doe",
+    "name": "Sam Rivera",
     "title": "Senior Software Engineer",
-    "location": "San Francisco, CA",
+    "location": "Istanbul",
     "avatar": "/images/resume/shared/avatar.svg",
     "showPhoto": true,
     "openToWork": true
   },
   "about": "Passionate software engineer with over **5 years of experience** in building scalable web applications. Committed to clean code, user-centric design, and continuous learning. Skilled in modern JavaScript frameworks and cloud architecture, with a proven track record of optimizing performance and leading development teams.",
   "contact": {
-    "email": "john.doe@example.com",
+    "email": "sam.rivera@example.com",
     "phone": "+1 (555) 123-4567",
     "linkedin": {
-      "url": "https://linkedin.com/in/johndoe"
+      "url": "https://linkedin.com/in/samrivera"
     },
     "links": [
-      "https://github.com/johndoe"
+      "https://github.com/samrivera"
     ],
     "website": {
-      "text": "johndoe.com",
-      "url": "https://johndoe.com"
+      "text": "samrivera.com",
+      "url": "https://samrivera.com"
     }
   },
   "languages": [
@@ -41,7 +41,7 @@
       "role": "Senior Software Engineer",
       "company": "TechCorp Solutions",
       "period": "2021 — Present",
-      "location": "San Francisco, CA · Hybrid",
+      "location": "Istanbul · Hybrid",
       "bullets": [
         "Spearheaded the migration of legacy monolith to microservices architecture using Node.js and Docker.",
         "Mentored junior developers and introduced TDD practices, reducing bug reports by 40%.",
@@ -52,7 +52,7 @@
       "role": "Frontend Developer",
       "company": "Creative Agency NY",
       "period": "2018 — 2021",
-      "location": "New York, NY",
+      "location": "Istanbul",
       "bullets": [
         "Developed responsive UI components for over 20 client websites using React and Tailwind CSS.",
         "Collaborated with UX designers to implement pixel-perfect designs.",

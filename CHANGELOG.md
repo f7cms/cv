@@ -2,6 +2,11 @@
 
 F7CMS shows the notes between your site's version and the new one before you update.
 
+## 2.0.6 — 2026-12-31
+
+- The sample CV that new sites start with now belongs to Sam Rivera, who lives in Istanbul. Your own CV is not
+  changed by this update.
+
 ## 2.0.5 — 2026-12-30
 
 - The Copy buttons on email and phone are now the familiar copy icon, with a small "Copy" tooltip. Once copied, the

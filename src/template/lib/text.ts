@@ -9,7 +9,7 @@ export const written = (url: string): string =>
 
 const FILLER = new Set(['in', 'u', 'user', 'users', 'company', 'channel', 'c', 'pub', 'people', 'profile']);
 
-/** "@johndoe" for a profile address (linkedin.com/in/johndoe, github.com/johndoe, x.com/@johndoe); "" if none. */
+/** "@samrivera" for a profile address (linkedin.com/in/samrivera, github.com/samrivera, x.com/@samrivera); "" if none. */
 export const handleOf = (url: string): string => {
   let path: string[];
   try {
