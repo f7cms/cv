@@ -1,5 +1,6 @@
 import { siBehance, siDribbble, siGithub, siGitlab, siInstagram, siMedium, siStackoverflow, siX, siYoutube, siMastodon, siKaggle, siOrcid, siResearchgate, siGooglescholar, siBluesky } from 'simple-icons';
 
+import { standInOf } from './sample';
 import { written } from './text';
 
 export type Profile = { name: string; path?: string };
@@ -30,7 +31,7 @@ const KNOWN: { name: string; path: string; hosts: string[] }[] = [
 
 /** The network a profile address belongs to; an unknown site is "Link" with the globe icon. */
 export const profileOf = (url: string): Profile => {
-  const host = written(url).split('/')[0].toLowerCase();
+  const host = written(standInOf(url)).split('/')[0].toLowerCase();
   const known = KNOWN.find((entry) => entry.hosts.some((h) => host === h || host.endsWith(`.${h}`)));
   return known ? { name: known.name, path: known.path } : { name: 'Link' };
 };

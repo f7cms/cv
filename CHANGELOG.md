@@ -2,6 +2,11 @@
 
 F7CMS shows the notes between your site's version and the new one before you update.
 
+## 2.0.7 — 2026-12-31
+
+- Sam Rivera's sample profile links now lead to a page that explains Sam is a sample person, instead of to
+  somebody's real account. They still show as LinkedIn and GitHub with @samrivera. Your own links are not changed.
+
 ## 2.0.6 — 2026-12-31
 
 - The sample CV that new sites start with now belongs to Sam Rivera, who lives in Istanbul. Your own CV is not

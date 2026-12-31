@@ -1,6 +1,7 @@
 ---
 import type { ResumeData } from '../schemas/resume';
 import { LINKEDIN_PATH, profileOf } from '../lib/links';
+import { standInOf } from '../lib/sample';
 import { handleOf, isExternal, isLink, telHref, written } from '../lib/text';
 import Icon, { type IconName } from './Icon.astro';
 
@@ -15,7 +16,8 @@ type Item = { label: string; href: string; web: string; paper: string; icon?: Ic
 const profileItem = (url: string, fallback: string, name?: string, logo?: string): Item | null => {
   if (!url && !fallback) return null;
   const href = isLink(url) ? url : url ? `https://${written(url)}` : '';
-  const path = href ? written(href).replace(/^[^/]*/, '') : '';
+  // The sample person's links (f7cms.com/samrivera/linkedin) read as the profile they stand for; paper prints the real link.
+  const path = href ? written(standInOf(href)).replace(/^[^/]*/, '') : '';
   const shown = (name === 'LinkedIn' ? path : handleOf(href)) || fallback || written(url);
   return { label: name ?? 'Link', href, web: shown, paper: href ? written(href) : fallback, path: logo, icon: logo ? undefined : 'web' };
 };

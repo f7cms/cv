@@ -12,14 +12,14 @@
     "email": "sam.rivera@example.com",
     "phone": "+1 (555) 123-4567",
     "linkedin": {
-      "url": "https://linkedin.com/in/samrivera"
+      "url": "https://f7cms.com/samrivera/linkedin"
     },
     "links": [
-      "https://github.com/samrivera"
+      "https://f7cms.com/samrivera/github"
     ],
     "website": {
-      "text": "samrivera.com",
-      "url": "https://samrivera.com"
+      "text": "f7cms.com/samrivera",
+      "url": "https://f7cms.com/samrivera"
     }
   },
   "languages": [

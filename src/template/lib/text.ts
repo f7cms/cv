@@ -1,3 +1,5 @@
+import { standInOf } from './sample';
+
 /** A real link: http(s), mailto or tel. "#" and empty values are placeholders, not links. */
 export const isLink = (url: string): boolean => /^(https?:|mailto:|tel:)/i.test(url.trim());
 
@@ -10,7 +12,8 @@ export const written = (url: string): string =>
 const FILLER = new Set(['in', 'u', 'user', 'users', 'company', 'channel', 'c', 'pub', 'people', 'profile']);
 
 /** "@samrivera" for a profile address (linkedin.com/in/samrivera, github.com/samrivera, x.com/@samrivera); "" if none. */
-export const handleOf = (url: string): string => {
+export const handleOf = (link: string): string => {
+  const url = standInOf(link);
   let path: string[];
   try {
     path = new URL(/^https?:/i.test(url) ? url : `https://${url}`).pathname.split('/').filter(Boolean);
